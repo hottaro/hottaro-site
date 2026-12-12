@@ -1,0 +1,2 @@
+"use strict";
+document.querySelectorAll("[data-copy]").forEach(button=>button.addEventListener("click",async()=>{const field=document.getElementById(button.dataset.copy);let ok=false;try{await navigator.clipboard.writeText(field.value);ok=true;}catch{field.focus();field.select();try{ok=document.execCommand("copy");}catch{}}document.getElementById("status").textContent=ok?"已复制。发布前请检查当地用语与渠道规则。":"未获得复制权限，请手动选择文字复制。";}));
